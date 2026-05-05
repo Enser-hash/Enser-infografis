@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<!-- 
+  ====================================================
+  INFO GRAFIS - Infografis Tempat Wisata
+  File: Info.html (All-in-One: HTML + CSS dalam 1 file)
+  CSS ditulis langsung di dalam tag <style> di <head>.
+  ====================================================
+-->
+<html lang="id">
+<head>
+
+  <!-- Meta charset untuk mendukung karakter Indonesia -->
+  <meta charset="UTF-8" />
+
+  <!-- Viewport agar responsif di perangkat mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Judul halaman yang muncul di tab browser -->
+  <title>Info Grafis - Tempat Wisata</title>
+
+  <!-- 
+    Google Fonts: Poppins — font modern, bersih, mudah dibaca.
+    Weight 400 (regular), 600 (semibold), 700 (bold).
+  -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    /* ============================================================
+       1. RESET & BASE
+       Menghapus margin/padding bawaan browser agar layout
+       konsisten di semua browser (Chrome, Firefox, Edge, dll).
+       box-sizing: border-box → padding & border masuk ke dalam
+       ukuran elemen, sehingga layout lebih mudah dikontrol.
+       ============================================================ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ============================================================
+       2. CSS CUSTOM PROPERTIES (VARIABEL WARNA & FONT)
+       Mendefinisikan palet warna yang digunakan berulang di seluruh
+       file. Cukup ubah nilai di sini untuk mengganti tema seluruh halaman.
+       ============================================================ */
+    :root {
+      --biru-tua   : #1a3c8f;   /* Warna biru tua — judul besar "GRAFIS" */
+      --biru-sedang: #1e5fbc;   /* Warna biru sedang — nomor & judul item */
+      --biru-muda  : #dce9f8;   /* Warna latar halaman & wrapper */
+      --putih      : #ffffff;   /* Warna latar setiap box/kartu */
+      --abu        : #5a6a7e;   /* Warna teks deskripsi (abu-abu netral) */
+      --biru-label : #3a7bd5;   /* Warna teks label kecil "INFO" */
+      --font-utama : 'Poppins', sans-serif;  /* Font keluarga utama */
+    }
+
+    /* ============================================================
+       3. BODY
+       Flexbox untuk memusatkan seluruh konten secara horizontal.
+       min-height: 100vh → halaman minimal setinggi viewport.
+       padding memberi jarak dari tepi layar.
+       ============================================================ */
+    body {
+      font-family      : var(--font-utama);
+  
+      display          : flex;
+      justify-content  : center;     /* Tengah horizontal */
+      align-items      : flex-start; /* Mulai dari atas */
+      min-height       : 100vh;
+      padding          : 40px 16px;  /* Jarak tepi atas-bawah & kiri-kanan */
+    }
+
+    /* ============================================================
+       4. INFOGRAFIS WRAPPER
+       Kotak pembungkus utama. Lebar dibatasi max-width 420px
+       agar proporsinya mirip kartu Canva. Sudut membulat &
+       bayangan halus menambah kedalaman visual.
+       ============================================================ */
+    .infografis-wrapper {
+        background-image: url("image.png");
+      width            : 100%;
+      max-width        : 800px;           /* Batas lebar maksimum */
+      border-radius    : 20px;            /* Sudut membulat */
+      padding          : 36px 28px 40px;  /* Atas | Kiri-Kanan | Bawah */
+      box-shadow       : 0 8px 32px rgba(26, 60, 143, 0.13);
+    }
+
+    /* ============================================================
+       5. HEADER / JUDUL INFOGRAFIS
+       text-align: center agar "INFO" dan "GRAFIS" terpusat.
+       margin-bottom memberi jarak ke daftar item di bawahnya.
+       ============================================================ */
+    .infografis-header {
+      text-align    : center;
+      margin-bottom : 28px;
+    }
+
+    /* Label kecil "INFO" di atas judul besar */
+    .label-info {
+      font-size     : 1rem;
+      font-weight   : 600;
+      color         : var(--biru-label);
+      letter-spacing: 0.15em;  /* Renggang agar terlihat elegan */
+      margin-bottom : 2px;
+    }
+
+    /* Judul besar "GRAFIS" — elemen paling menonjol di header */
+    .judul-grafis {
+      font-size     : 3rem;   /* 48px — besar & tebal */
+      font-weight   : 700;
+      color         : var(--biru-tua);
+      line-height   : 1;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       6. DAFTAR ITEM
+       Flexbox kolom untuk menumpuk semua box secara vertikal.
+       gap otomatis memberi jarak antar kartu tanpa margin manual.
+       ============================================================ */
+    .item-list {
+      display       : flex;
+      flex-direction: column;  /* Susun vertikal */
+      gap           : 14px;    /* Jarak antar setiap box */
+    }
+
+    /* ============================================================
+       7. ITEM BOX (KARTU)
+       Setiap kartu menggunakan flexbox row:
+       - Sisi kiri  → konten teks (nomor, judul, deskripsi)
+       - Sisi kanan → gambar destinasi
+       overflow: hidden → gambar tidak meluber keluar sudut rounded.
+       transition pada box-shadow untuk animasi hover yang halus.
+       ============================================================ */
+    .item-box {
+      background-color : var(--putih);
+      border-radius    : 12px;
+      display          : flex;
+      flex-direction   : row;      /* Teks kiri, gambar kanan */
+      align-items      : stretch;  /* Gambar setinggi area teks */
+      overflow         : hidden;   /* Gambar terpotong rapi di sudut */
+      box-shadow       : 0 2px 10px rgba(26, 60, 143, 0.09);
+      transition       : box-shadow 0.2s ease;
+    }
+
+    /* Efek hover: bayangan lebih kuat saat kursor di atas kartu */
+    .item-box:hover {
+      box-shadow: 0 6px 20px rgba(26, 60, 143, 0.18);
+    }
+
+    /* ============================================================
+       8. KONTEN TEKS ITEM (sisi kiri kartu)
+       flex: 1 → mengambil semua sisa lebar setelah gambar.
+       flexbox column menumpuk: nomor → judul → deskripsi.
+       ============================================================ */
+    .item-content {
+      flex          : 1;
+      padding       : 16px 14px;
+      display       : flex;
+      flex-direction: column;
+      gap           : 4px;
+    }
+
+    /* ============================================================
+       9. NOMOR ITEM
+       Angka urut di pojok kiri atas setiap kartu.
+       Ukuran besar (1.4rem) agar langsung terlihat.
+       ============================================================ */
+    .item-number {
+      font-size  : 1.4rem;
+      font-weight: 700;
+      color      : var(--biru-sedang);
+      line-height: 1;
+    }
+
+    /* ============================================================
+       10. JUDUL ITEM
+       border-bottom biru meniru garis dekoratif di template Canva.
+       display: inline-block agar border hanya sepanjang teks,
+       bukan selebar penuh elemen.
+       ============================================================ */
+    .item-title {
+      font-size     : 1rem;
+      font-weight   : 700;
+      color         : var(--biru-sedang);
+      border-bottom : 2px solid var(--biru-sedang); /* Garis bawah dekoratif */
+      padding-bottom: 3px;
+      display       : inline-block;
+      margin-bottom : 2px;
+    }
+
+    /* ============================================================
+       11. DESKRIPSI ITEM
+       Teks pendukung di bawah judul. Font kecil & warna abu-abu
+       agar tidak bersaing dengan judul. line-height lega
+       agar mudah dibaca.
+       ============================================================ */
+    .item-desc {
+      font-size  : 0.78rem;
+      color      : var(--abu);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       12. AREA GAMBAR ITEM (sisi kanan kartu)
+       Lebar tetap 110px, tidak menyusut (flex-shrink: 0).
+       overflow: hidden memastikan gambar terpotong rapi.
+       ============================================================ */
+    .item-image {
+      width      : 250px;
+      flex-shrink: 0;
+      overflow   : hidden;
+    }
+
+    /* Gambar mengisi penuh kotak gambar secara proporsional */
+    .item-image img {
+      width      : 100%;
+      height     : 100%;
+      object-fit : cover;   /* Potong & sesuaikan gambar ke kotak */
+      display    : block;   /* Hilangkan celah bawah bawaan inline image */
+    }
+
+    /* ============================================================
+       13. RESPONSIVE — LAYAR KECIL (< 400px)
+       Gambar diperkecil dan judul dikurangi ukurannya agar
+       konten tetap terbaca di smartphone layar kecil.
+       ============================================================ */
+    @media (max-width: 400px) {
+      .item-image   { width: 85px; }
+      .judul-grafis { font-size: 2.4rem; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 
+    ============================================
+    WRAPPER UTAMA
+    Membungkus seluruh infografis. Terpusat di
+    tengah layar berkat flexbox pada body.
+    ============================================
+  -->
+  <div class="infografis-wrapper">
+
+    <!-- 
+      ==========================================
+      HEADER — Judul "INFO GRAFIS"
+      Terdiri dari label kecil "INFO" di atas
+      dan judul besar "GRAFIS" di bawahnya.
+      ==========================================
+    -->
+    <header class="infografis-header">
+      <p class="label-info">INFO</p>
+      <h1 class="judul-grafis">GRAFIS</h1>
+    </header>
+
+    <!-- 
+      ==========================================
+      DAFTAR ITEM — 4 box destinasi wisata
+      Setiap box: nomor + judul + deskripsi + gambar
+      ==========================================
+    -->
+    <div class="item-list">
+
+      <!-- ITEM 1 — Bali -->
+      <div class="item-box">
+        <div class="item-content">
+          <span class="item-number">1</span>              <!-- Nomor urut -->
+          <h2 class="item-title"> Pembuka / Pengenalan Anggota</h2>                <!-- Judul destinasi -->
+          <p class="item-desc">                           <!-- Deskripsi singkat -->
+            <li>Perkenalan singkat kegiatan / program </li>
+            <li>Tujuan diadakannya kegiatan </li>
+            <li>Perkenalan anggota (nama, peran, atau divisi)</li>
+            <li>Bisa ditambah foto atau ilustrasi tim </li>
+          </p>
+        </div>
+        <div class="item-image">
+          <!-- Ganti src dengan URL gambar asli jika diperlukan -->
+          <img src="Executive Meeting.jpeg" alt="Perkenalan" />
+        </div>
+      </div>
+
+      <!-- ITEM 2 — Raja Ampat -->
+      <div class="item-box">
+        <div class="item-content">
+          <span class="item-number">2</span>
+          <h2 class="item-title">Pengenalan</h2>
+          <p class="item-desc">
+            <li>Latar belakang kegiatan</li>
+            <li>Penjelasan singkat tentang topik utama</li>
+            <li>Manfaat mengikuti kegiatan</li>
+            <li>Target peserta</li>
+          </p>
+        </div>
+        <div class="item-image">
+          <img src="lingkungan.jpeg" alt="Pengenalan" />
+        </div>
+      </div>
+
+      <!-- ITEM 3 — Yogyakarta (sesuai template Canva asli) -->
+      <div class="item-box">
+        <div class="item-content">
+          <span class="item-number">3</span>
+          <h2 class="item-title">Pelatihan Laravel</h2>
+          <p class="item-desc">
+           <li>Apa itu Laravel (framework PHP)</li>
+          <li>Materi yang dipelajari:</li>
+          <li>Dasar Laravel</li>
+          <li>Routing & Controller</li>
+          <li>Database & Migration</li>
+          <li>CRUD sederhana</li>
+           <li>Metode pelatihan (praktik langsung / project)</li>
+          </p>
+        </div>
+        <div class="item-image">
+          <img src="Laragon Logo PNG Vector (SVG) Free Download.jpeg" alt="Yogyakarta" />
+        </div>
+      </div>
+
+      <!-- ITEM 4 — Labuan Bajo -->
+      <div class="item-box">
+        <div class="item-content">
+          <span class="item-number">4</span>
+          <h2 class="item-title">Penutup / Pelepasan</h2>
+          <p class="item-desc">
+            <li>Kesimpulan kegiatan</li>
+            <li>Harapan setelah pelatihan</li>
+            <li>Ucapan terima kasih</li>
+            <li>Dokumentasi / foto bersama</li>
+          </p>
+        </div>
+        <div class="item-image">
+          <img src="hhhhh.jpeg" alt="Labuan Bajo" />
+        </div>
+      </div>
+
+    </div>
+    <!-- END ITEM LIST -->
+
+  </div>
+  <!-- END WRAPPER UTAMA -->
+
+</body>
+</html>
